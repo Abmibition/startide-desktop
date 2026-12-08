@@ -1,0 +1,1 @@
+export const palette=["#60d5ec","#8387ff"];

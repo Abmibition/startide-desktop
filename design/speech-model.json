@@ -1,0 +1,17 @@
+{
+ "engine": "sherpa-onnx 2.0.1",
+ "aar": {
+  "file": "android/app/libs/sherpa-onnx-2.0.1.aar",
+  "sha256": "a8d09d1d32f3eb8520482c6d3d43fae674681c5b050385967c70a3c2c9bf0ee7"
+ },
+ "model": {
+  "release": "sherpa-onnx-sense-voice-zh-en-ja-ko-yue-int8-2024-07-17.tar.bz2",
+  "archive_sha256": "see GitHub release digest",
+  "files": {
+   "model.int8.onnx": "c71f0ce00bec95b07744e116345e33d8cbbe08cef896382cf907bf4b51a2cd51",
+   "tokens.txt": "f449eb28dc567533d7fa59be34e2abca8784f771850c78a47fb731a31429a1dc",
+   "silero_vad.onnx": "9e2449e1087496d8d4caba907f23e0bd3f78d91fa552479bb9c23ac09cbb1fd6"
+  }
+ },
+ "note": "2025-09-09 int8 build is converted from ASLP-lab WSYue-ASR (Cantonese fine-tune); deliberately not used."
+}

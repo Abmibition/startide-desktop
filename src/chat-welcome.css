@@ -1,0 +1,32 @@
+.chat-welcome-brand{display:grid;justify-items:center;gap:10px;margin:0 12px 22px}
+.chat-welcome-brand>div{display:flex;align-items:center;gap:9px}
+.chat-welcome-brand .st-logo.small{width:29px;height:29px;border-radius:8px;flex:none}
+.chat-welcome-brand h1{margin:0;color:var(--text);font-size:26px;font-weight:650;letter-spacing:-1px;line-height:1.35}
+.chat-welcome-brand p{margin:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font:var(--instrument-small)/1.5 var(--instrument-mono)}
+html[data-platform=desktop] .main.chat-landing .composer-zone{width:min(calc(100% - 36px),720px);max-width:720px;padding:0;margin:0 auto;transform:none}
+.chat-quick-disclosure{position:relative;width:100%;margin:6px auto 0}
+.chat-quick-toggle{display:flex;align-items:center;gap:5px;min-height:28px;margin:auto;padding:3px 9px;border:0;border-radius:6px;background:transparent;color:var(--muted);font:inherit;font-size:var(--desktop-ui-font);cursor:pointer}
+.chat-quick-toggle:is(:hover,:focus-visible),.chat-quick-toggle[aria-expanded=true]{background:var(--surface2);color:var(--text)}
+.chat-quick-toggle:focus-visible,.chat-quick-starts button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chat-quick-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.chat-quick-starts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.chat-quick-starts button{display:flex;align-items:center;gap:10px;text-align:left;min-width:0;padding:12px 14px;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:7px;cursor:pointer;font:inherit;font-size:var(--desktop-caption-font)}
+.chat-quick-starts button svg{flex:none;color:var(--muted)}
+.chat-quick-starts button svg:last-child{margin-left:auto;opacity:0}
+.chat-quick-starts button:is(:hover,:focus-visible){background:var(--surface2);border-color:color-mix(in srgb,var(--accent) 35%,var(--line))}
+.chat-quick-starts button:is(:hover,:focus-visible) svg{opacity:1;color:var(--accent)}
+@media(min-height:680px){
+ /* 在空间足够的窗口中，拉出卡片时让输入框和展开按钮留在原位。 */
+ .chat-quick-starts{position:absolute;inset:100% 0 auto}
+}
+@media(prefers-reduced-motion:no-preference){
+ .chat-quick-starts{animation:quick-start-open .15s ease-out}
+ .chat-quick-toggle svg{transition:transform .15s ease}
+}
+@keyframes quick-start-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:540px){
+ html[data-platform=desktop] .main.chat-landing{justify-content:flex-start;overflow:auto}
+ .chat-welcome-brand{margin-block:12px}
+}
+
+html[data-platform=desktop] .app-shell>.main.chat-landing>.demo-banner{position:absolute;top:var(--instrument-title-h);inset-inline:0}

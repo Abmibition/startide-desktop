@@ -1,0 +1,148 @@
+@import './workbench.css';
+.appearance-wallpaper{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:var(--bg)}
+.appearance-wallpaper-media{position:absolute;inset:-3%;filter:blur(var(--appearance-blur,0px));opacity:var(--appearance-strength,.45)}
+.appearance-wallpaper-media>iframe,.appearance-wallpaper-media>video,.appearance-wallpaper-media>img{width:100%;height:100%;object-fit:cover}
+.appearance-veil{position:absolute;inset:0;opacity:var(--appearance-veil,1);background:radial-gradient(ellipse 64% 61% at 59% 48%,var(--bg) 8%,color-mix(in srgb,var(--bg) 94%,transparent) 39%,color-mix(in srgb,var(--bg) 35%,transparent) 85%,transparent 100%)}
+.appearance-watermark{position:absolute;right:5vw;bottom:7vh;max-width:70%;white-space:pre-wrap;text-align:right;font-size:clamp(48px,8vw,130px);font-weight:650;line-height:1.15;letter-spacing:-.045em;color:var(--text);opacity:var(--appearance-watermark,.08);overflow:hidden;text-wrap:balance;word-break:break-word}
+html.st-appearance-enabled #root{position:relative;z-index:1}
+html.st-appearance-enabled{--muted:#6f7c90}
+html[data-theme=dark].st-appearance-enabled{--muted:#a0aec1}
+html.st-appearance-enabled .app-shell{background:transparent}
+html.st-appearance-enabled .main,html.st-appearance-enabled .conversation,html[data-platform=desktop].st-appearance-enabled .composer-zone{background:transparent!important}
+html[data-platform=desktop].st-appearance-enabled .desktop-sidebar{background:color-mix(in srgb,var(--surface) var(--appearance-panel,88%),transparent)!important;backdrop-filter:blur(16px)}
+html.st-appearance-enabled .topbar{background:color-mix(in srgb,var(--surface) 64%,transparent);backdrop-filter:blur(14px)}
+html[data-platform=desktop].st-appearance-enabled .composer.composer-pill{background:color-mix(in srgb,var(--surface) 96%,transparent);border:1px solid color-mix(in srgb,var(--text) 10%,transparent);box-shadow:0 10px 40px #1b355b08,0 2px 6px #18264304;border-radius:20px;backdrop-filter:blur(24px);transition:border-color .2s,box-shadow .2s}
+html[data-platform=desktop].st-appearance-enabled .composer.composer-pill:focus-within{border-color:color-mix(in srgb,var(--accent) 34%,transparent);box-shadow:0 12px 40px #1b355b0a,0 0 0 3px color-mix(in srgb,var(--accent) 4%,transparent)}
+html[data-platform=desktop].st-appearance-enabled .desktop-welcome{gap:12px;margin-bottom:34px}
+html[data-platform=desktop].st-appearance-enabled .desktop-welcome h1{font-size:31px;letter-spacing:-1.1px;font-weight:620}
+html[data-platform=desktop].st-appearance-enabled .desktop-workspace-above{margin-bottom:12px}
+html[data-platform=desktop].st-appearance-enabled .desktop-workspace-above .workspace-current{color:var(--muted)}
+.appearance-aurora{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse at 10% 90%,#192e67,transparent 55%),linear-gradient(145deg,#070c1c,#101a3c 55%,#081221)}
+.appearance-aurora>i{position:absolute;width:65%;height:100%;border-radius:45%;filter:blur(65px);opacity:.75;transform:rotate(-34deg);animation:appearance-drift 18s ease-in-out infinite alternate}
+.appearance-aurora>i:nth-child(1){left:-20%;top:-28%;background:radial-gradient(ellipse,#20c5c680,transparent 68%)}
+.appearance-aurora>i:nth-child(2){right:-16%;top:-15%;background:radial-gradient(ellipse,#5b6ef7a0,transparent 66%);animation-delay:-7s}
+.appearance-aurora>i:nth-child(3){left:25%;bottom:-50%;background:radial-gradient(ellipse,#a967f46b,transparent 70%);animation-delay:-12s}
+.appearance-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(1px 1px at 8% 18%,#fff 50%,transparent),radial-gradient(1px 1px at 30% 60%,#fff 50%,transparent),radial-gradient(1.4px 1.4px at 64% 22%,#b7e9ff 50%,transparent),radial-gradient(1px 1px at 85% 72%,#fff 50%,transparent);background-size:340px 280px;animation:appearance-stars 30s linear infinite}
+.appearance-wallpaper .appearance-aurora{background:radial-gradient(ellipse at 87% 12%,#dae8fb,transparent 55%),radial-gradient(ellipse at 82% 91%,#e5e2ff,transparent 55%),radial-gradient(ellipse at 18% 82%,#d9f0ec,transparent 50%),#fbfcff}
+.appearance-wallpaper .appearance-aurora>i{opacity:.4;filter:blur(85px)}
+.appearance-wallpaper .appearance-stars{display:none}
+html[data-theme=dark] .appearance-wallpaper .appearance-aurora{background:radial-gradient(ellipse at 87% 12%,#1a3150,transparent 60%),radial-gradient(ellipse at 82% 91%,#272442,transparent 55%),#14171d}
+@keyframes appearance-drift{to{transform:translate(12%,8%) rotate(-14deg) scale(1.16)}}
+@keyframes appearance-stars{to{transform:translateY(-40px)}}
+.appearance-intro{position:fixed;inset:0;z-index:9999;background:#060a15;color:#f1f5ff;isolation:isolate;opacity:1;overflow:hidden;transition:opacity .35s ease}
+.appearance-intro.handoff{opacity:0;pointer-events:none}
+.appearance-intro.glass{background:transparent;backdrop-filter:blur(28px) saturate(1.15)}
+.appearance-intro.glass iframe{background:transparent;color-scheme:normal}
+.appearance-reveal-mask{display:none;position:fixed;inset:0;z-index:9998;background:#000;opacity:1;pointer-events:none}
+.appearance-reveal-mask.fading{opacity:0;transition:opacity 1s ease}
+.appearance-second-scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.appearance-second-scene>iframe,.appearance-second-scene>video,.appearance-second-scene>img{width:100%;height:100%;object-fit:cover}
+.appearance-scene-caption{position:relative;text-align:center;z-index:1;padding:32px;animation:appearance-caption 2s ease both}
+.appearance-scene-caption>span{font-size:11px;letter-spacing:.35em;color:#bcd4ff}
+.appearance-scene-caption h2{font-size:clamp(60px,13vw,180px);letter-spacing:-.065em;line-height:1.05;font-weight:650;margin:28px 0 18px;text-shadow:0 8px 60px #0005}
+.appearance-scene-caption p{font-size:16px;color:#c3d0e6;letter-spacing:.15em}
+.appearance-intro-controls{position:absolute;right:30px;bottom:28px;z-index:3;display:flex;gap:10px}
+.appearance-intro-controls button{display:flex;align-items:center;gap:10px;padding:10px 16px;border:1px solid #ffffff30;border-radius:40px;background:#111a3060;backdrop-filter:blur(15px);font-size:13px;color:#ebf2ff}
+.appearance-intro-controls kbd{font-size:11px;opacity:.6}
+.appearance-intro-progress{position:absolute;bottom:0;left:0;height:2px;width:100%;background:linear-gradient(90deg,#68d8ff,#a18fff);transform-origin:left;animation:appearance-progress 7s linear both}
+@keyframes appearance-caption{from{opacity:0;transform:translateY(18px);filter:blur(9px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+@keyframes appearance-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.appearance-section-heading{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.appearance-section-heading h2{margin-bottom:5px!important}
+.appearance-section-heading p{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 15px}
+.plugin-symbol.appearance{color:#7c76df;background:linear-gradient(145deg,var(--surface),var(--surface2))}
+.appearance-install-options{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding:14px 0;margin-top:10px}
+.appearance-install-options summary{cursor:pointer;user-select:none}
+.appearance-install-options>div{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.appearance-install-options input{flex:1;min-width:220px;padding:10px 12px;background:var(--surface2);border:1px solid var(--line);border-radius:9px}
+.appearance-install-options>div>button{padding:8px 12px;border:1px solid var(--line);border-radius:9px;background:var(--surface);display:inline-flex;align-items:center;gap:6px}
+.appearance-install-options p{font-size:11px;line-height:1.8;margin-bottom:0}
+.appearance-backdrop{z-index:500!important;background:#07101c88;backdrop-filter:blur(8px)}
+.appearance-dialog{width:min(980px,calc(100vw - 64px));max-height:calc(100vh - 54px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:24px;padding:28px;box-shadow:0 30px 100px #0005}
+.appearance-dialog::-webkit-scrollbar-button{display:none}
+.appearance-dialog>header{position:sticky;top:-28px;z-index:3;display:flex;align-items:flex-start;justify-content:space-between;margin:-28px -3px 22px;padding:28px 3px 14px;gap:24px;background:var(--surface)}
+.appearance-dialog>header span{font-size:10px;letter-spacing:.2em;color:var(--muted)}
+.appearance-dialog h2{font-size:25px;letter-spacing:-.6px;margin:9px 0 0;font-weight:600}
+.appearance-config-preview{height:130px;position:relative;overflow:hidden;border-radius:15px;background:#0a1430;color:#f1f5ff;display:flex;align-items:center;justify-content:center}
+.appearance-config-preview>iframe,.appearance-config-preview>img,.appearance-config-preview>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.appearance-config-preview>div:not(.appearance-aurora){position:absolute;inset:0;background:linear-gradient(90deg,#050a2c60,#050a2c10)}
+.appearance-config-preview strong{font-size:48px;letter-spacing:-.05em;z-index:1;font-weight:650}
+.appearance-config-preview>span{position:absolute;left:18px;bottom:15px;font-size:10px;opacity:.65;z-index:1}
+.appearance-config-columns{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin-top:24px}
+.appearance-config-columns>section{min-width:0}
+.appearance-config-columns h3{font-size:14px;font-weight:550;display:flex;align-items:center;gap:8px;margin:0 0 16px}
+.appearance-media-pick{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;padding:14px 10px;border:1px dashed var(--line);border-radius:12px;background:var(--surface2);width:100%;font-size:12px}
+.appearance-media-pick small{width:100%;font-size:10px;color:var(--muted);margin-top:3px}
+.appearance-slider{display:block;margin:18px 0;font-size:12px;color:var(--muted)}
+.appearance-slider>span{display:flex;justify-content:space-between;gap:12px;margin-bottom:8px}
+.appearance-slider b{font-size:11px;color:var(--text);font-weight:500}
+.appearance-slider input{width:100%;accent-color:var(--accent)}
+.appearance-text-input{font-size:12px;color:var(--muted);display:block}
+.appearance-text-input input{display:block;width:100%;margin-top:8px;padding:9px 12px;border:1px solid var(--line);background:var(--surface2);border-radius:9px;font-size:13px}
+.appearance-switch-line{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:12px;margin:17px 0}
+.appearance-sequence{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10px;line-height:1.8;color:var(--muted)}
+.appearance-preview-button{width:100%;display:flex;justify-content:center;align-items:center;gap:8px;padding:12px 15px;border-radius:11px;background:var(--accent-soft);color:var(--accent);font-size:13px;margin-top:18px}
+.appearance-help{font-size:11px;line-height:1.8;color:var(--muted);margin-top:14px}
+.appearance-dialog footer{display:flex;justify-content:space-between;gap:15px;border-top:1px solid var(--line);padding-top:20px;margin-top:22px}
+.appearance-dialog footer button{display:flex;align-items:center;gap:7px;padding:10px 15px;font-size:12px;border-radius:10px;background:var(--surface2)}
+.appearance-dialog footer .appearance-apply{background:var(--text);color:var(--surface)}
+.reduce-motion .appearance-aurora>i,.reduce-motion .appearance-stars{animation:none}.low-end .appearance-aurora>i{filter:blur(30px)}
+@media(max-width:1050px){.appearance-dialog{width:calc(100vw - 40px);padding:22px}.appearance-config-columns{gap:22px}.appearance-config-preview{height:130px}}
+
+.appearance-wallpaper iframe,.appearance-intro iframe,.appearance-config-preview iframe{border:0;display:block}
+
+/* 1.0.31：聊天文字按壁纸明暗自动变深浅（只作用于对话正文，输入框、用户气泡等自带底色的区域不变） */
+html.st-appearance-enabled[data-appearance-contrast=light] .conversation,html.st-appearance-enabled[data-appearance-contrast=light] .desktop-welcome{--text:#f3f6fb;--muted:#c3ccd9;color:var(--text)}
+html.st-appearance-enabled[data-appearance-contrast=dark] .conversation,html.st-appearance-enabled[data-appearance-contrast=dark] .desktop-welcome{--text:#151a24;--muted:#4c5668;color:var(--text)}
+html.st-appearance-enabled[data-appearance-contrast=light] .message:not(.user) .message-content,html.st-appearance-enabled[data-appearance-contrast=light] .desktop-welcome h1{text-shadow:0 1px 3px #0008}
+html.st-appearance-enabled[data-appearance-contrast=dark] .message:not(.user) .message-content,html.st-appearance-enabled[data-appearance-contrast=dark] .desktop-welcome h1{text-shadow:0 1px 3px #fff9}
+html.st-appearance-enabled[data-appearance-contrast] .message.user>.message-content{color:#202633;text-shadow:none}
+html[data-theme=dark].st-appearance-enabled[data-appearance-contrast] .message.user>.message-content{color:#e8edf5}
+html.st-appearance-enabled[data-appearance-contrast=light] .conversation .markdown code:not(pre code){background:#ffffff26;color:#fff}
+html.st-appearance-enabled[data-appearance-contrast=dark] .conversation .markdown code:not(pre code){background:#0000001a;color:#111}
+/* 1.0.31：外观包选项 */
+.appearance-plugin-options{margin-top:24px;border-top:1px solid var(--line);padding-top:20px}
+.appearance-plugin-options h3{font-size:14px;font-weight:550;display:flex;align-items:center;gap:8px;margin:0 0 12px}
+.appearance-plugin-options h3 small{font-size:11px;font-weight:400;color:var(--muted)}
+.appearance-plugin-options details{border:1px solid var(--line);border-radius:12px;padding:0 14px;margin:10px 0;background:var(--surface)}
+.appearance-plugin-options summary{cursor:pointer;user-select:none;padding:12px 0;font-size:13px;display:flex;align-items:center;gap:8px}
+.appearance-plugin-options summary em{font-style:normal;font-size:11px;color:var(--muted)}
+.appearance-option-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:28px;padding-bottom:10px}
+.appearance-option-grid .appearance-text-input{margin:10px 0}
+.appearance-option-grid .appearance-slider{margin:12px 0}
+.appearance-option-grid .appearance-switch-line{margin:12px 0}
+.appearance-option-grid small{display:block;font-size:10px;color:var(--muted);margin-top:4px;line-height:1.6}
+.appearance-option-grid .debug-select{margin-top:8px}
+.appearance-color-input{display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);margin:12px 0}
+.appearance-color-input span{flex:1}
+.appearance-color-input input{width:34px;height:26px;padding:0;border:1px solid var(--line);border-radius:6px;background:none}
+.appearance-color-input code{font-size:11px;color:var(--text)}
+@media(max-width:1050px){.appearance-option-grid{grid-template-columns:1fr}}
+/* 设置/插件/接入等全屏页：半透明透出壁纸；页面打开时隐藏下面的对话区，叠层页只显示最上层内容 */
+html[data-platform=desktop].st-appearance-enabled .profile-page{background:color-mix(in srgb,var(--bg) var(--appearance-panel,88%),transparent);visibility:visible}
+html[data-platform=desktop].st-appearance-enabled .app-shell:has(>.profile-page:not(.leaving))>.main{visibility:hidden}
+html[data-platform=desktop].st-appearance-enabled .profile-page:has(.profile-page:not(.leaving))>:not(.profile-page),html[data-platform=desktop].st-appearance-enabled .profile-page:has(~.profile-page:not(.leaving))>*{visibility:hidden}
+/* 1.0.32 页面切换不闪：离场中的页直接隐藏；被盖住的页不再叠一层底色(两层叠加会把壁纸压暗) */
+html[data-platform=desktop].st-appearance-enabled .profile-page.leaving{visibility:hidden}
+html[data-platform=desktop].st-appearance-enabled .profile-page:has(~.profile-page:not(.leaving)),html[data-platform=desktop].st-appearance-enabled .profile-page:has(.profile-page:not(.leaving)){background:transparent}
+/* 插件页：悬停底色和图标底随壁纸半透明 */
+html[data-platform=desktop].st-appearance-enabled button.plugin-setting-row:hover{background:color-mix(in srgb,var(--surface) 55%,transparent)}
+html[data-platform=desktop].st-appearance-enabled .plugin-symbol{background:color-mix(in srgb,var(--surface) 70%,transparent)}
+/* 对话顶栏：与透明标题条连成一片，不再是一条灰底；文字按壁纸明暗切换 */
+html[data-platform=desktop].st-appearance-enabled .main .topbar{background:transparent;backdrop-filter:none;border-bottom-color:color-mix(in srgb,var(--text) 8%,transparent)}
+html[data-platform=desktop].st-appearance-enabled[data-appearance-contrast=light] .main .topbar{--text:#f3f6fb;--muted:#c3ccd9;color:var(--text);text-shadow:0 1px 3px #0008}
+html[data-platform=desktop].st-appearance-enabled[data-appearance-contrast=dark] .main .topbar{--text:#151a24;--muted:#4c5668;color:var(--text);text-shadow:0 1px 3px #fff9}
+/* 底部「内容由 AI 生成」与用量统计：颜色按窗口底部壁纸明暗二选一，加一圈反色光晕保证任何背景都看得清 */
+html.st-appearance-enabled[data-appearance-footer=light] :is(.footer-note,.session-stats){color:#eef2f8;text-shadow:0 0 3px #000c,0 1px 2px #000a}
+html.st-appearance-enabled[data-appearance-footer=dark] :is(.footer-note,.session-stats){color:#2a3140;text-shadow:0 0 3px #fffc,0 0 6px #fff9}
+html.st-appearance-enabled[data-appearance-footer] .session-stats :is(span,button,svg):not(.context-pop *){color:inherit}
+html.st-appearance-enabled:not([data-appearance-footer]) :is(.footer-note,.session-stats){color:var(--text);text-shadow:0 0 3px var(--bg),0 0 6px var(--bg)}
+/* 统计行里弹出的上下文/缓存卡片自带实色底，不继承底部文字的光晕和配色 */
+html.st-appearance-enabled .session-stats .context-pop,html.st-appearance-enabled .session-stats .context-pop *{text-shadow:none!important}
+html.st-appearance-enabled .session-stats .context-pop{color:var(--text)}
+/* 浅色主题+壁纸：白色遮罩会把深色壁纸冲成中灰，深字浅字都不清楚 ⇒ 阅读区(含顶栏、输入区、底部说明)垫一条浅色底，两侧渐隐露出壁纸；字用深色、不加光晕 */
+html[data-platform=desktop].st-appearance-enabled:not([data-theme=dark]) .main{background:linear-gradient(90deg,transparent 0,color-mix(in srgb,var(--bg) 62%,transparent) 9%,color-mix(in srgb,var(--bg) 86%,transparent) 24%,color-mix(in srgb,var(--bg) 86%,transparent) 76%,color-mix(in srgb,var(--bg) 62%,transparent) 91%,transparent 100%)!important}
+html.st-appearance-enabled:not([data-theme=dark]) :is(.conversation,.desktop-welcome,.main .topbar,.footer-note,.session-stats) *{text-shadow:none!important}
+html.st-appearance-enabled:not([data-theme=dark]) :is(.conversation,.desktop-welcome,.main .topbar,.footer-note,.session-stats){text-shadow:none!important}
+html.st-appearance-enabled:not([data-theme=dark]) :is(.footer-note,.session-stats){color:var(--muted)}
+html.st-appearance-enabled:not([data-theme=dark]) .conversation .message:not(.user) .message-content,html.st-appearance-enabled:not([data-theme=dark]) .main .topbar{color:#151a24}

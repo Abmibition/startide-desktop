@@ -1,0 +1,21 @@
+{
+  "format": "startide.appearance/v1",
+  "id": "startide.html-orbit",
+  "name": "StarTide · 网页轨道",
+  "version": "1.0.0",
+  "author": "StarTide",
+  "description": "可编辑的 HTML / JavaScript 轨道动画，带可选的原创合成器和声。",
+  "background": "background.html",
+  "intro": "intro.html",
+  "assets": [
+    "animation.js",
+    "helper.js",
+    "style.css"
+  ],
+  "settings": {
+    "strength": 55,
+    "introDuration": 8,
+    "sound": false,
+    "watermark": ""
+  }
+}

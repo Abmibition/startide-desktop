@@ -1,0 +1,17 @@
+import {useEffect,useId,useRef,useState} from 'react';
+import {createPortal} from 'react-dom';
+import {Check,ChevronDown,FolderOpen,Shield,Eye,FilePenLine,ShieldCheck,X} from 'lucide-react';
+import {useBack} from './back';
+export type PermissionMode='readonly'|'workspace'|'full'|'review';
+export interface Workspace{id:string;name:string;path:string}
+export const PERMISSIONS=[{id:'readonly',name:'仅可查看',description:'允许查看文件，阻止修改工具。',icon:Eye},{id:'workspace',name:'工作区内修改',description:'允许修改所选工作区内的文件，其他工具逐次确认。',icon:FilePenLine},{id:'full',name:'完全权限',description:'自动执行已启用插件的工具，文件工具可访问工作区之外。',icon:Shield},{id:'review',name:'自动审查',description:'调用当前模型审查工具请求，无法确认的操作交由你批准。',icon:ShieldCheck}] as const;
+export function WorkspaceControls({workspace,mode,onChoose,onMode,onClear,disabled,showWorkspace=true,showPermission=true,requestOpen=0}:{showWorkspace?:boolean;showPermission?:boolean;requestOpen?:number;workspace?:Workspace;mode:PermissionMode;onChoose:()=>void;onClear?:()=>void;onMode:(mode:PermissionMode)=>void;disabled:boolean}){
+ const [open,setOpen]=useState(false),[fullPrompt,setFullPrompt]=useState(false);
+ const dialog=useRef<HTMLDialogElement>(null),titleId=useId();
+ useEffect(()=>{if(requestOpen&&showPermission)setOpen(true);},[requestOpen]);
+ useEffect(()=>{if(fullPrompt&&!dialog.current?.open)dialog.current?.showModal();},[fullPrompt]);
+ useBack(open,()=>setOpen(false));useBack(fullPrompt,()=>setFullPrompt(false));
+ const selected=PERMISSIONS.find(item=>item.id===mode)!;
+ const choose=(next:PermissionMode)=>{setOpen(false);if(next==='full'&&mode!=='full')setFullPrompt(true);else onMode(next);};
+ return <div className="workspace-controls">{showWorkspace&&<button className="workspace-current" onClick={onChoose} title={workspace?.path} disabled={disabled}><FolderOpen size={15}/><span>{workspace?.name||'选择工作区'}</span></button>}{showWorkspace&&workspace&&onClear&&<button className="workspace-clear" aria-label="取消选择工作区" title="不使用工作区" onClick={onClear}><X size={13}/></button>}{showPermission&&<div className="permission-anchor"><button aria-label="工具执行权限" className="permission-current" onClick={()=>setOpen(value=>!value)} disabled={disabled}><selected.icon size={15}/>{selected.name}<ChevronDown size={13}/></button>{open&&<><button className="permission-scrim" aria-label="关闭权限菜单" onClick={()=>setOpen(false)}/><div className="permission-menu" role="menu">{PERMISSIONS.map(item=><button role="menuitemradio" aria-checked={mode===item.id} key={item.id} onClick={()=>choose(item.id)}><item.icon size={17}/><span><b>{item.name}</b><small>{item.description}</small></span>{mode===item.id&&<Check size={16}/>}</button>)}<p>权限控制工具调用。插件进程按当前 Windows 用户权限运行。自动审查会使用当前模型额度。</p></div></>}</div>}{fullPrompt&&createPortal(<dialog ref={dialog} className="full-permission-dialog" role="alertdialog" aria-labelledby={titleId} onCancel={event=>{event.preventDefault();setFullPrompt(false);}}><h2 id={titleId}><Shield size={22}/>启用完全权限？</h2><p>模型可以自动执行已启用插件的工具和命令，并可读取、修改工作区以外的文件。请确认你信任当前模型、插件来源和正在执行的任务。</p><p className="permission-system-note">切换只调整应用内工具规则，不会修改 Windows 文件夹权限、所有者或 Internet 区域标记。</p><div className="full-permission-actions"><button autoFocus type="button" onClick={()=>setFullPrompt(false)}>取消</button><button type="button" className="confirm-full-permission" onClick={()=>{setFullPrompt(false);onMode('full');}}>确认启用</button></div></dialog>,document.body)}</div>;
+}

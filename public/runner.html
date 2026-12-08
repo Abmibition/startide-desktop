@@ -1,0 +1,43 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https: data: blob:; style-src 'unsafe-inline' https: data:; img-src https: data: blob:; font-src https: data:; media-src https: data: blob:; connect-src https:; worker-src blob: data:">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+</head><body>
+<script>
+// 代码运行沙箱：本页以 sandbox="allow-scripts"（无同源）载入，拿不到 App 的存储和原生接口。
+// 收到一次 run 消息后，把代码写进本页执行，console 输出和报错转发给父页面。
+(function(){
+  var parentWin = window.parent, sent = 0;
+  function post(level, args){
+    if (sent++ > 400) return;
+    var text = Array.prototype.map.call(args, function(a){
+      if (a instanceof Error) return a.name + ': ' + a.message;
+      if (typeof a === 'object') { try { return JSON.stringify(a, null, 1); } catch (e) { return String(a); } }
+      return String(a);
+    }).join(' ');
+    parentWin.postMessage({stRunner: 1, type: 'log', level: level, text: text.slice(0, 4000)}, '*');
+  }
+  var hook = '<script>(' + function(){
+    var P = window.parent, n = 0;
+    function send(level, args){ if (n++ > 400) return; var t = Array.prototype.map.call(args, function(a){ if (a instanceof Error) return a.name + ': ' + a.message; if (typeof a === 'object') { try { return JSON.stringify(a, null, 1); } catch (e) { return String(a); } } return String(a); }).join(' '); P.postMessage({stRunner: 1, type: 'log', level: level, text: t.slice(0, 4000)}, '*'); }
+    ['log','info','warn','error','debug'].forEach(function(k){ var o = console[k]; console[k] = function(){ send(k === 'debug' || k === 'info' ? 'log' : k, arguments); try { o.apply(console, arguments); } catch (e) {} }; });
+    window.addEventListener('error', function(e){ send('error', [(e.message || 'Error') + (e.lineno ? ' (第 ' + e.lineno + ' 行)' : '')]); });
+    window.addEventListener('unhandledrejection', function(e){ send('error', ['未处理的 Promise 错误：' + (e.reason && e.reason.message || e.reason)]); });
+    window.alert = function(m){ send('log', ['[alert] ' + m]); };
+    window.prompt = function(){ send('warn', ['prompt() 在沙箱里不可用，返回 null']); return null; };
+    window.confirm = function(){ return true; };
+  }.toString() + ')();<\/script>';
+  window.addEventListener('message', function onRun(e){
+    var d = e.data;
+    if (e.source !== parentWin || !d || d.stRunner !== 1 || d.type !== 'run') return;
+    window.removeEventListener('message', onRun);
+    var code = String(d.code || '');
+    var html = d.kind === 'js'
+      ? '<!doctype html><meta charset="utf-8"><body style="font:14px -apple-system,sans-serif;margin:12px">' + hook + '<script>' + code.replace(/<\/script/gi, '<\\/script') + '<\/script>'
+      : (/<head[^>]*>/i.test(code) ? code.replace(/<head[^>]*>/i, function(m){ return m + '<meta charset="utf-8">' + hook; }) : hook + code);
+    document.open(); document.write(html); document.close();
+    setTimeout(function(){ parentWin.postMessage({stRunner: 1, type: 'ready'}, '*'); }, 0);
+  });
+  parentWin.postMessage({stRunner: 1, type: 'boot'}, '*');
+})();
+</script></body></html>
