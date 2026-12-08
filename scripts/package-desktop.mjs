@@ -43,7 +43,7 @@ const output = await packager({
   platform: "win32",
   arch: "x64",
   appVersion: pkg.version,
-  buildVersion: pkg.version + ".77",
+  buildVersion: pkg.version + ".78",
   out,
   tmpdir: path.resolve(root, '..', 'startide-package-temp'),
   overwrite: true,

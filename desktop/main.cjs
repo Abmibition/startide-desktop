@@ -635,7 +635,7 @@ async function main() {
   claudeEngine=new ClaudeEngine({directory:claudeDirectory,runtime:claudeRuntime,mcp,emit,proxyFor:url=>session.defaultSession.resolveProxy(url),diagnose:entry=>{const dir=path.join(data,'diagnostics');void fs.mkdir(dir,{recursive:true}).then(()=>fs.writeFile(path.join(dir,'engine-reuse.json'),JSON.stringify(entry,null,1))).catch(()=>{});}});
   ai = new Ai({ providers, fetcher, mcp, emit, workspaces, native:claudeEngine, onActivity: refreshAwake });
   require("./ai.cjs").setRejectLog((entry) => { const dir = path.join(data, "diagnostics"); void fs.mkdir(dir, { recursive: true }).then(() => fs.writeFile(path.join(dir, "last-400.json"), JSON.stringify(entry, null, 1))).catch(() => {}); });
-  desktopUpdates=new DesktopUpdates({root,data,version:app.getVersion(),code:77,fetcher,emit});
+  desktopUpdates=new DesktopUpdates({root,data,version:app.getVersion(),code:78,fetcher,emit});
   // 补丁装不上时补丁程序会带 --startide-patch-failed 重新打开旧版：记下后这个版本改走完整安装包
   await desktopUpdates.notePatchFailure(process.argv).catch(()=>{});
   await desktopUpdates.restore();
